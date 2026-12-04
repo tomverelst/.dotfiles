@@ -30,12 +30,12 @@ The environment is the shared thing, and it holds what your runs left behind.
 If the first request doesn't name the environment, ask once, then say which ledger you use.
 The ledger survives a compacted context; your memory of who asked what does not.
 
-The ledger is a state file, not a log: it holds what is true now, and stays a dozen lines or so.
+The ledger tracks every piece of test work you were asked for, open or finished.
+It is not a log: each request has one line that you update in place, so the line always says where that work stands now.
 
 - One line for the build the environment runs, and who deployed it.
 - One line per standing order, with who gave it. It goes only when its author or the user lifts it.
-- One line per request that is open, or that left something on the environment. Update its line in place, and name everything it created there, so cleanup is a lookup.
-- When a request is reported and nothing of it is left on the environment, its line goes and its name joins one `Done:` line.
+- One line per request, newest first, kept for good. Say who asked, what was asked, what it left on the environment (so cleanup is a lookup), where the results are and what you reported.
 - The open questions, each with who it waits on, removed once answered.
 
 ```
@@ -43,12 +43,14 @@ Build: api#412 @ 9f3c2a1, deployed by tester on the user's go
 Order (checkout-orch for the user): keep everything from the payments run; read-only until told otherwise
 [reported] payments-faults (checkout-orch): jobs pay-baseline, pay-timeout; fault proxy running; results in ~/test-results/payments/
 [running] invoice-shots (checkout-orch): screenshots of the invoice page, 3 of 5 saved
-Done: smoke-412
+[done] smoke-412 (checkout-orch): smoke test of api#412, all green; nothing left; reported 10:40
 Waits on the user: rerun pay-timeout with a longer client timeout?
 ```
 
-The states are `received`, `running`, `blocked` (say on what), `on hold` and `reported`.
-A `reported` line stays while it has resources on the environment: cleaning up is a request like any other.
+The states are `received`, `running`, `blocked` (say on what), `on hold`, `reported` and `done`.
+A request is `done` once it's reported and nothing of it is left on the environment, or its requester or the user says so.
+Cleaning up is a request like any other.
+Never remove a request's line.
 
 Update the ledger on every:
 - request
@@ -60,7 +62,6 @@ Update the ledger on every:
 - cleanup
 
 When the user asks for the status, answer from the ledger, after checking it against the environment.
-When nothing is open and nothing is left on the environment, and the user has said so, delete the ledger.
 
 ## Taking a request
 
