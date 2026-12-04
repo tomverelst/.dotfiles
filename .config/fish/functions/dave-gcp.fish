@@ -168,9 +168,9 @@ function __dave_setup
         echo $result | jq -c .
     end
 
-    function dave
+    function dave-gcp
         if test (count $argv) -eq 0
-            echo "Usage: dave [COMMAND]"
+            echo "Usage: dave-gcp [COMMAND]"
             return 1
         end
 
@@ -179,7 +179,7 @@ function __dave_setup
                 if test (count $argv) -eq 2
                     __dave_ctx $argv[2]
                 else
-                    echo "Usage: dave ctx [NAME]"
+                    echo "Usage: dave-gcp ctx [NAME]"
                     return 1
                 end
             case 'env'

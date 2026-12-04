@@ -2,7 +2,9 @@ function deve --description "Run the kannika dev env for a PR or branch in a dev
     # Deployment targets are private and live in ~/.config/fish/private.fish
     # (untracked): DEVE_DEVBOX, DEVE_REPO_PATH, DEVE_WORKTREE (the env builds
     # and runs there, leaving the main checkout alone), DEVE_GH_REPO
-    # (owner/name on GitHub), DEVE_DOMAIN_NAME (domain the env is served on)
+    # (owner/name on GitHub), DEVE_DOMAIN_NAME (domain the env is served on).
+    # KNK_DEV_REGISTRY_CONFIG, kind's registry config for pulls through the
+    # cache, is not set here: the devbox exports it in its login environment
     if not set -q DEVE_DEVBOX; and test -f ~/.config/fish/private.fish
         source ~/.config/fish/private.fish
     end
@@ -141,7 +143,13 @@ open PR runs as that PR."
 
     # Scenario and ad hoc sets ride on the task invocation; double quotes only,
     # because the spinup travels single quoted through ssh into herdr
-    set -l taskcmd "task dev:up $domain_var=$domain DEVE_HTTP_PORT=80"
+    set -l api_host api.$domain
+    set -q DEVE_API_HOST_NAME; and set api_host $DEVE_API_HOST_NAME
+    set -l auth_host auth.$domain
+    set -q DEVE_AUTH_HOST_NAME; and set auth_host $DEVE_AUTH_HOST_NAME
+    set -l scheme http
+    set -q DEVE_SCHEME; and set scheme $DEVE_SCHEME
+    set -l taskcmd "task dev:up $domain_var=$domain DEVE_API_HOST=$api_host DEVE_AUTH_HOST=$auth_host DEVE_HTTP_PORT=80"
     if set -ql _flag_scenario
         set taskcmd "$taskcmd SCENARIO=$_flag_scenario"
     end
@@ -169,12 +177,15 @@ open PR runs as that PR."
     or return 1
 
     echo "deve: $branch is spinning up in the devbox herdr session, workspace '$workspace_label'"
-    echo "  console  http://$domain"
-    echo "  api      http://api.$domain  (/gql, /rest)"
-    if set -ql _flag_scenario; and contains oauth (string split , -- $_flag_scenario)
-        echo "  auth     http://auth.$domain  (realm kannika)"
+    echo "  console  $scheme://$domain"
+    echo "  api      $scheme://$api_host  (/gql, /rest, /auth)"
+    if set -ql _flag_scenario
+        set -l scenarios (string split , -- $_flag_scenario)
+        if contains oauth $scenarios; or contains oauth-confidential $scenarios
+            echo "  auth     $scheme://$auth_host  (realm kannika)"
+        end
     end
     if set -ql _flag_scenario; and contains rp (string split , -- $_flag_scenario)
-        echo "  redpanda http://rp.$domain"
+        echo "  redpanda $scheme://rp.$domain"
     end
 end

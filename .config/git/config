@@ -46,6 +46,7 @@ graph = !"git lg1"
 [user]
 	name = Tom Verelst
 	email = 664136+tomverelst@users.noreply.github.com
+	signingkey = /Users/tom/.ssh/github-signing.pub
 [push]
 	autoSetupRemote = true
 [rerere]
@@ -60,3 +61,9 @@ graph = !"git lg1"
 	autocorrect = prompt
 [pull]
 	rebase = true
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
