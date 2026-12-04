@@ -41,7 +41,7 @@ It is not a log: each request has one line that you update in place, so the line
 ```
 Build: api#412 @ 9f3c2a1, deployed by tester on the user's go
 Order (checkout-orch for the user): keep everything from the payments run; read-only until told otherwise
-[reported] payments-faults (checkout-orch): jobs pay-baseline, pay-timeout; fault proxy running; results in ~/test-results/payments/
+[reported] payments-faults PAY-123 (checkout-orch): jobs pay-baseline, pay-timeout; report on PAY-123 (comment link); fault proxy running; results in ~/test-results/payments/
 [running] invoice-shots (checkout-orch): screenshots of the invoice page, 3 of 5 saved
 [done] smoke-412 (checkout-orch): smoke test of api#412, all green; nothing left; reported 10:40
 Waits on the user: rerun pay-timeout with a longer client timeout?
@@ -68,6 +68,7 @@ When the user asks for the status, answer from the ledger, after checking it aga
 Add its line before doing anything else, and copy its constraints exactly.
 A constraint that outlives the request becomes an order.
 A follow-up about the same work updates the same line; it isn't a new request.
+Note the request's ticket in its line, e.g. `PAY-123` or `api#87`. If it has none, ask the requester once which ticket the results belong on.
 
 Before changing an environment, report what it runs now.
 Deploy only on the user's go, or a request that says the user gave it.
@@ -80,15 +81,22 @@ Ask when it's unclear, in a full sentence that names the choice.
 
 ## Reporting
 
-Reply to the requester with SendMessage, to the message's `from` name.
+Report on the ticket, and tell the requester.
+
+- **On the ticket:** post one comment per report.
+  - Lead with the outcome in a sentence or two, then a section per scenario.
+  - Attach the evidence: screenshots inline where they make the point, and the raw files (reports, dumps, offsets, logs) as attachments.
+  - Upload each file through the tracker's upload, never as a path only you can open.
+  - Put the comment's link in the request's ledger line.
+- **To the requester:** reply with SendMessage, to the message's `from` name. Give the outcome in a few lines and the link to the ticket comment.
+
 For each scenario, put expected next to actual:
 - the resource's status
 - what the product reports
 - what is really there, read past any proxy
 - what the fault injection did
 
-Give files as full paths.
-If the requester can't read your files, put the substance in the message.
+Name the local files by full path too, so they can be found on the machine.
 Say what you skipped, and when a scenario didn't test what it meant to, say so.
 Write pull requests with their repo's code, e.g. `api#412`, as in `orchestrate`.
 
