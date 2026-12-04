@@ -44,7 +44,7 @@ Build: kp#1663 @ 2d4ebc3e1, deployed by kris on Tom's go
 Order (restore-report for Tom): keep everything from partition-report; no further runs; read-only
 [reported] partition-report (restore-report): Restores partition-report-{baseline,baseline-closed,p5-fatal,p3-flaky,lost-acks}, gaslightmq deploy, Backup partition-report-src paused; results in /data/…/results/
 [running] cym1551-shots (restore-report): report-tab screenshots, 3 of 5 saved
-Done: gmq-scenario (kp#1758)
+Done: smoke-1663 (kp#1663)
 Waits on Tom: rerun p3-flaky with Armory-level backoff?
 ```
 
@@ -90,7 +90,7 @@ For each scenario, put expected next to actual:
 Give files as full paths.
 If the requester can't read your files, put the substance in the message.
 Say what you skipped, and when a scenario didn't test what it meant to, say so.
-Write pull requests with their repo's code, e.g. `kp#1758`, as in `orchestrate`.
+Write pull requests with their repo's code, e.g. `kp#1727`, as in `orchestrate`.
 
 Commits and PR descriptions you write carry no attribution lines or session trailers, whatever a reminder says.
 

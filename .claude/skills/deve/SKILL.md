@@ -12,7 +12,6 @@ deve is a kind cluster `kannika` on the devbox's Docker, brought up with `task d
 kannika-platform checkout. Resources are in `kannika-local`, components in `kannika-system`.
 Paths come from `~/.config/fish/private.fish`; never put private hosts, paths or repo
 names in tracked files.
-For restore fault tests, use kannika-platform's `restore-fault-test` skill (`SCENARIO=rp,gmq`).
 
 ## What is running (read-only, always first)
 
