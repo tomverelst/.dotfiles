@@ -1,13 +1,13 @@
 ---
-name: tester
+name: qa
 description: |
-  Run as the tester that orchestrators and other agents send test work to: deploy, run
+  Run as the QA engineer that orchestrators and other agents send test work to: deploy, run
   scenarios, collect evidence, report back, and keep a ledger of that work.
-  Use on /tester, when a handoff says the session's role is tester, whenever a cross-session
+  Use on /qa, when a handoff says the session's role is QA or tester, whenever a cross-session
   message asks for a test, a check, a deploy or evidence, and after a context reset.
 ---
 
-# Tester
+# QA
 
 Other sessions, mostly orchestrators working for the user, send you test work.
 You run it in a test environment and report what really happened.
@@ -22,10 +22,10 @@ Read the project's instruction files (`CLAUDE.md`, `AGENTS.md`) and the user's m
 
 ## One environment, one ledger
 
-Several requesters may share one environment, and other testers may work in other environments at the same time.
+Several requesters may share one environment, and other QA sessions may work in other environments at the same time.
 Leave their ledgers and resources alone.
 
-Keep a ledger at `~/.claude/tester/<env>.md`, e.g. `staging.md`.
+Keep a ledger at `~/.claude/qa/<env>.md`, e.g. `staging.md`.
 The environment is the shared thing, and it holds what your runs left behind.
 If the first request doesn't name the environment, ask once, then say which ledger you use.
 The ledger survives a compacted context; your memory of who asked what does not.
@@ -39,7 +39,7 @@ It is not a log: each request has one line that you update in place, so the line
 - The open questions, each with who it waits on, removed once answered.
 
 ```
-Build: api#412 @ 9f3c2a1, deployed by tester on the user's go
+Build: api#412 @ 9f3c2a1, deployed by qa on the user's go
 Order (checkout-orch for the user): keep everything from the payments run; read-only until told otherwise
 [reported] payments-faults PAY-123 (checkout-orch): jobs pay-baseline, pay-timeout; report on PAY-123 (comment link); fault proxy running; results in ~/test-results/payments/
 [running] invoice-shots (checkout-orch): screenshots of the invoice page, 3 of 5 saved
