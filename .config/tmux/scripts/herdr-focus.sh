@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Show/focus the Herdr Alacritty window, spawning it first if it isn't running.
 
+[[ ${TMUX_HERDR:-0} == 1 ]] || exit 0
+
 ~/.config/tmux/scripts/herdr-ensure.sh
 
 # The window may still be launching; wait briefly for the process to appear.

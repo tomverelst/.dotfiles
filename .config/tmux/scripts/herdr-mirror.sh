@@ -2,6 +2,8 @@
 # Mirror a tmux session into Herdr as a workspace attached to it.
 # Usage: herdr-mirror.sh <session-name> <path>
 
+[[ ${TMUX_HERDR:-0} == 1 ]] || exit 0
+
 name=$1
 path=$2
 

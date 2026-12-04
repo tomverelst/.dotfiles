@@ -43,4 +43,4 @@ if [[ -n $pane && -n $highlight_style ]]; then
   tmux set-option -p -t "$pane" window-style "$highlight_style"
 fi
 
-tmux display-popup -E -T "$title_format" "${size[@]}" "$@"
+tmux display-popup -E -d "#{pane_current_path}" -T "$title_format" "${size[@]}" "$@"

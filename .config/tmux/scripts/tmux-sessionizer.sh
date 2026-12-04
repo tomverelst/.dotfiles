@@ -1,32 +1,11 @@
 #!/usr/bin/env bash
 # Fuzzy-find a project directory and create/switch to a tmux session for it.
-# Format: "path:depth"
 
-dirs=(
-  "$HOME/git/cymo:2"
-  "$HOME/git/cymo/kannika:3"
-  "$HOME/git/cymo/kp:3"
-  "$HOME/git/cruxy:2"
-  "$HOME/git/other:2"
-  "$HOME/git/tomverelst:2"
-  "$HOME/git/kannika:2"
-)
+source ~/.config/tmux/scripts/project-dirs.sh
 
-# Run all fd searches in parallel, time it, pipe into fzf
 start_ns=$(date +%s%N)
 
-results=$(
-  {
-    for entry in "${dirs[@]}"; do
-      dir="${entry%%:*}"
-      depth="${entry##*:}"
-      if [[ -d "$dir" ]]; then
-        fd '^\.git$' "$dir" -HI --min-depth 1 --max-depth "$depth" -x dirname {} 2>/dev/null &
-      fi
-    done
-    wait
-  } | sort -u
-)
+results=$(list_worktrees)
 
 end_ns=$(date +%s%N)
 elapsed_ms=$(( (end_ns - start_ns) / 1000000 ))
