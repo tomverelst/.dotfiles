@@ -146,15 +146,36 @@
       "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__plugin_context7_context7__query-docs",
       "Bash(linear issue *)",
-      "Bash(graphify query:*)",
-      "Bash(cd * && graphify query:*)",
-      "Bash(graphify explain:*)",
-      "Bash(cd * && graphify explain:*)",
-      "Bash(graphify path:*)",
-      "Bash(cd * && graphify path:*)"
+      "Bash(/usr/bin/git push --force-with-lease*)",
+      "Bash(cd * && /usr/bin/git push --force-with-lease*)",
+      "Bash(/usr/bin/git -C * push --force-with-lease*)",
+      "Bash(cd * && /usr/bin/git -C * push --force-with-lease*)"
+    ],
+    "ask": [
+      "Bash(kubectl apply:*)",
+      "Bash(cd * && kubectl apply:*)",
+      "Bash(kubectl create:*)",
+      "Bash(cd * && kubectl create:*)",
+      "Bash(kubectl delete:*)",
+      "Bash(cd * && kubectl delete:*)",
+      "Bash(kubectl edit:*)",
+      "Bash(cd * && kubectl edit:*)",
+      "Bash(kubectl patch:*)",
+      "Bash(cd * && kubectl patch:*)",
+      "Bash(kubectl scale:*)",
+      "Bash(cd * && kubectl scale:*)",
+      "Bash(kubectl replace:*)",
+      "Bash(cd * && kubectl replace:*)",
+      "Bash(kubectl * apply *)",
+      "Bash(kubectl * create *)",
+      "Bash(kubectl * delete *)",
+      "Bash(kubectl * edit *)",
+      "Bash(kubectl * patch *)",
+      "Bash(kubectl * scale *)",
+      "Bash(kubectl * replace *)"
     ]
   },
-  "model": "claude-opus-4-6",
+  "model": "opus",
   "deniedMcpServers": [
     {
       "serverName": "claude.ai Gmail"
@@ -173,18 +194,31 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/tom/.claude/hooks/rtk-rewrite.sh"
+            "command": "rtk hook claude"
           }
         ]
       }
     ]
   },
+  "enableArtifact": false,
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/tom/.claude/status-line.sh"
+  },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
     "jdtls-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "kannika-dave": {
+      "source": {
+        "source": "github",
+        "repo": "kannika-io/dave"
+      },
+      "autoUpdate": true
+    }
   },
   "sandbox": {
     "network": {
@@ -195,14 +229,51 @@
       ]
     }
   },
+  "feedbackSurveyRate": 0,
+  "feedbackDrafts": "off",
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "tui": "fullscreen",
   "voice": {
     "enabled": false,
     "mode": "hold"
   },
+  "idleCompaction": false,
+  "switchModelsOnFlag": false,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": false,
-  "feedbackSurveyRate": 0,
-  "feedbackDrafts": "off"
+  "voiceEnabled": false
 }
