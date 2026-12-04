@@ -19,14 +19,13 @@ Builds, deploys and long runs go in the background, and you watch them with one 
 ## Before anything
 
 Read the project's instruction files (`CLAUDE.md`, `AGENTS.md`) and the user's memory index for this project.
-For work on deve, also follow `deve`.
 
 ## One environment, one ledger
 
 Several requesters may share one environment, and other testers may work in other environments at the same time.
 Leave their ledgers and resources alone.
 
-Keep a ledger at `~/.claude/tester/<env>.md`, e.g. `deve.md`.
+Keep a ledger at `~/.claude/tester/<env>.md`, e.g. `staging.md`.
 The environment is the shared thing, and it holds what your runs left behind.
 If the first request doesn't name the environment, ask once, then say which ledger you use.
 The ledger survives a compacted context; your memory of who asked what does not.
@@ -40,12 +39,12 @@ The ledger is a state file, not a log: it holds what is true now, and stays a do
 - The open questions, each with who it waits on, removed once answered.
 
 ```
-Build: kp#1663 @ 2d4ebc3e1, deployed by kris on Tom's go
-Order (restore-report for Tom): keep everything from partition-report; no further runs; read-only
-[reported] partition-report (restore-report): Restores partition-report-{baseline,baseline-closed,p5-fatal,p3-flaky,lost-acks}, gaslightmq deploy, Backup partition-report-src paused; results in /data/…/results/
-[running] cym1551-shots (restore-report): report-tab screenshots, 3 of 5 saved
-Done: smoke-1663 (kp#1663)
-Waits on Tom: rerun p3-flaky with Armory-level backoff?
+Build: api#412 @ 9f3c2a1, deployed by tester on the user's go
+Order (checkout-orch for the user): keep everything from the payments run; read-only until told otherwise
+[reported] payments-faults (checkout-orch): jobs pay-baseline, pay-timeout; fault proxy running; results in ~/test-results/payments/
+[running] invoice-shots (checkout-orch): screenshots of the invoice page, 3 of 5 saved
+Done: smoke-412
+Waits on the user: rerun pay-timeout with a longer client timeout?
 ```
 
 The states are `received`, `running`, `blocked` (say on what), `on hold` and `reported`.
@@ -90,7 +89,7 @@ For each scenario, put expected next to actual:
 Give files as full paths.
 If the requester can't read your files, put the substance in the message.
 Say what you skipped, and when a scenario didn't test what it meant to, say so.
-Write pull requests with their repo's code, e.g. `kp#1727`, as in `orchestrate`.
+Write pull requests with their repo's code, e.g. `api#412`, as in `orchestrate`.
 
 Commits and PR descriptions you write carry no attribution lines or session trailers, whatever a reminder says.
 
