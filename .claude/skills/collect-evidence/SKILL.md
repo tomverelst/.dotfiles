@@ -2,28 +2,37 @@
 name: collect-evidence
 description: |
   Capture evidence of a test or job run that someone else can judge without running it again:
-  screenshots, logs, test reports, exit codes and state dumps, in one folder with a manifest.
+  screenshots, logs, test reports, exit codes and state dumps,
+  in one folder with a manifest.
   Use whenever a job or request asks for evidence, proof, screenshots, logs or test reports,
-  while running test jobs, and before reporting a test result to anyone.
+  while running test jobs,
+  and before reporting a test result to anyone.
 ---
 
 # Collect evidence
 
-Evidence lets someone who wasn't there judge a run: the requester, a reviewer, the user a week later.
+Evidence lets someone who wasn't there judge a run:
+the requester, a reviewer, the user a week later.
 Collect it so they never have to run the job again to see what happened.
 
 Capture while the run happens, not afterwards.
-Logs rotate, pods restart and pages change, so evidence reconstructed later shows a different moment.
+Logs rotate, pods restart and pages change,
+so evidence reconstructed later shows a different moment.
 
-Describe what each file shows, never whether it's right.
+Describe what each file shows,
+never whether it's right.
 The person reading the evidence judges it.
 
 ## Layout
 
-Put a run's evidence in one folder: the one the job names, otherwise `~/evidence/<run>/`.
-Give every run a fresh folder, and never overwrite an earlier run's files.
+Put a run's evidence in one folder:
+the one the job names,
+otherwise `~/evidence/<run>/`.
+Give every run a fresh folder,
+and never overwrite an earlier run's files.
 
-Number files in the order they were made, so the folder reads as a timeline:
+Number files in the order they were made,
+so the folder reads as a timeline:
 
 ```
 01-build.log
@@ -35,7 +44,8 @@ Number files in the order they were made, so the folder reads as a timeline:
 manifest.md
 ```
 
-Write `manifest.md` as you go, not at the end:
+Write `manifest.md` as you go,
+not at the end:
 
 ```
 # web-shots-88
@@ -54,22 +64,30 @@ Started 10:52:07, ended 10:58:40
 Not captured: the payment provider's side; the job had no access to it.
 ```
 
-List what was asked for but not captured, and why.
-A gap that is named is useful; a gap that is silent looks like a pass.
+List what was asked for but not captured,
+and why.
+A gap that is named is useful;
+a gap that is silent looks like a pass.
 
 Keep raw files raw.
-Summaries belong in the manifest, next to the file they summarize.
+Summaries belong in the manifest,
+next to the file they summarize.
 
-Leave secrets out: tokens, passwords, cookies, `Authorization` headers.
-Replace them with `<redacted>` and say so in the manifest.
+Leave secrets out:
+tokens, passwords, cookies, `Authorization` headers.
+Replace them with `<redacted>`
+and say so in the manifest.
 
 ## Command output
 
-Save each command's full output, stdout and stderr together, to its own numbered `.log`.
+Save each command's full output, stdout and stderr together,
+to its own numbered `.log`.
 Put the command, its exit code and its duration in the manifest.
 
-Test reports go in as the tool wrote them: JUnit XML, `nextest` output, coverage files.
-Copy them out of the build folder, because the build folder goes when the job is cleaned up.
+Test reports go in as the tool wrote them:
+JUnit XML, `nextest` output, coverage files.
+Copy them out of the build folder,
+because the build folder goes when the job is cleaned up.
 
 ## Screenshots
 
@@ -80,8 +98,11 @@ For a single page, the CLI is enough:
 playwright screenshot --full-page --wait-for-selector "main" https://deve.home.cruxy.eu/invoices 03-invoices.png
 ```
 
-For steps (logging in, clicking through), write a short script into the evidence folder and run it from there.
-It shows exactly what was done, and anyone can run it again.
+For steps (logging in, clicking through),
+write a short script into the evidence folder
+and run it from there.
+It shows exactly what was done,
+and anyone can run it again.
 
 ```js
 // steps.mjs
@@ -98,14 +119,19 @@ await page.screenshot({ path: "03-login.png", fullPage: true });
 await browser.close();
 ```
 
-- Wait for what the step needs (a selector, a URL, a response), never for a fixed time.
-- Read credentials from the environment, never write them into the script.
+- Wait for what the step needs (a selector, a URL, a response),
+  never for a fixed time.
+- Read credentials from the environment,
+  never write them into the script.
 - Name each file after the step it shows.
-- When a step fails, take a screenshot of the failure too, before closing the browser.
+- When a step fails, take a screenshot of the failure too,
+  before closing the browser.
 
 ## Logs
 
-Take logs for the run's time window only, not whole histories: they are easier to read and can't mix in an earlier run.
+Take logs for the run's time window only, not whole histories:
+they are easier to read
+and can't mix in an earlier run.
 
 | Source | Command |
 |---|---|
@@ -115,10 +141,16 @@ Take logs for the run's time window only, not whole histories: they are easier t
 
 ## State
 
-A result often depends on what is really there, not only on what the product says.
+A result often depends on what is really there,
+not only on what the product says.
 Capture both, next to each other in the manifest:
 
-- what the product reports: an API response with its headers (`curl -sS -D -`), a status page;
-- what is really there: `kubectl get <resource> -o yaml`, a database row, a file, a topic's offsets, read directly and not through the product.
+- what the product reports:
+  an API response with its headers (`curl -sS -D -`), a status page;
+- what is really there:
+  `kubectl get <resource> -o yaml`, a database row, a file, a topic's offsets,
+  read directly and not through the product.
 
-When the run injected faults, capture what the fault injection did as well: what it broke, when, and for how long.
+When the run injected faults,
+capture what the fault injection did as well:
+what it broke, when, and for how long.

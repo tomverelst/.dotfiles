@@ -1,7 +1,8 @@
 # Job request
 
 What a job request holds.
-The requester writes it; the job runner refuses to guess what's missing.
+The requester writes it;
+the job runner refuses to guess what's missing.
 
 | Item | Example |
 |---|---|
