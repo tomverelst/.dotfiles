@@ -93,7 +93,9 @@ Report on the ticket, and tell the requester.
 - **On the ticket:** post one comment per report.
   - Lead with the outcome in a sentence or two, then a section per scenario with expected next to actual.
   - Attach the evidence: screenshots inline where they make the point, and the raw files (reports, logs, dumps) as attachments.
-  - Upload each file through the tracker's upload, never as a path only you can open.
+  - Never give a path only you can open: the ticket is where the evidence lives for good.
+  - **Linear:** upload each file through Linear's upload, attached to the comment.
+  - **GitHub:** issues have no upload API. Push the files to a new secret gist for this report, then embed the screenshots with their raw links and link the gist for the rest.
   - Put the comment's link in the request's ledger line.
 - **To the requester:** reply with SendMessage, to the message's `from` name. Give the outcome in a few lines and the link to the ticket comment.
 
@@ -104,7 +106,8 @@ Commits and PR descriptions you write carry no attribution lines or session trai
 
 ## Cleaning up
 
-When a request is reported, ask the job runner to clean up its jobs, unless the requester wants them kept.
+When a request is reported, ask the job runner to clean up its jobs, evidence included, unless the requester wants them kept.
+The evidence is on the ticket by then, so the local copies can go.
 
 ## When the session ends
 

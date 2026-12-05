@@ -40,7 +40,7 @@ Resource: kind cluster knk-e2e (job api-e2e-412), deve.home.cruxy.eu runs api@9f
 Order (user): keep knk-e2e running for checkout-orch until told otherwise
 [running] api-e2e-412 (checkout-orch, api@9f3c2a1): task e2e, 31 of 58 scenarios done
 [queued 1] web-shots-88 (invoice-qa, web@77ab01c): screenshots of the invoice flow, waits on api-e2e-412
-[reported] lib-build-7 (lib-orch, lib@c0ffee1): cargo build --release, exit 0, 4m12s; evidence in ~/.claude/job-runner/results/lib-build-7/; nothing left
+[reported] lib-build-7 (lib-orch, lib@c0ffee1): cargo build --release, exit 0, 4m12s; evidence in ~/evidence/lib-build-7/; nothing left
 Waits on checkout-orch: keep knk-e2e after the run?
 ```
 
@@ -93,7 +93,7 @@ It also keeps the job's output out of your context, so the queue and the ledger 
 The worker knows only what you pass it as arguments:
 - the job request, word for word;
 - the job name, its worktree at `~/jobs/<job>/`, and the commit to check out there;
-- its evidence folder, `~/.claude/job-runner/results/<job>/`;
+- its evidence folder, `~/evidence/<job>/`;
 - the timeout.
 
 The worker has its own rules on failures and on what to send back; don't repeat them.
@@ -121,7 +121,8 @@ The requester reports on the ticket; you don't.
 ## Cleaning up
 
 Remove what a job left only when its request says so, or its requester or the user asks.
-Remove its worktree under `~/jobs/` with it, and keep its evidence.
+Remove its worktree under `~/jobs/` with it.
+Remove its evidence folder only once the requester says the evidence is on the ticket.
 
 ## When the session ends
 

@@ -20,7 +20,7 @@ The person reading the evidence judges it.
 
 ## Layout
 
-Put a run's evidence in one folder: the one the job names, otherwise `~/.claude/evidence/<run>/`.
+Put a run's evidence in one folder: the one the job names, otherwise `~/evidence/<run>/`.
 Give every run a fresh folder, and never overwrite an earlier run's files.
 
 Number files in the order they were made, so the folder reads as a timeline:
